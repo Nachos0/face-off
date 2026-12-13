@@ -1,12 +1,15 @@
 # Face Off
 
-A two-player famous-face guessing game built for Vercel.
+[Play with a friend](https://webgame-zeta.vercel.app/)
 
-```bash
-npm install
-npm run dev
-```
+You each get a secret face from a board of 24. Ask yes or no questions out loud, cross people off your board and take a guess. Get it wrong and your friend gets the next turn.
 
-Local development uses in-memory room storage. For deployed multiplayer, add the Upstash Redis integration from the Vercel Marketplace; the app reads `KV_REST_API_URL` and `KV_REST_API_TOKEN` automatically.
+## Try it locally
 
-Portraits are sourced from Wikimedia Commons and stored locally for reliable loading.
+Run `npm ci` and `npm run dev`. Open [localhost:3000](http://localhost:3000) in two tabs, create a room in one and enter its four-character code in the other. Pick different names.
+
+The crossed-out faces stay in your browser. The [game route](app/api/game/route.ts) checks turns and sends each player only their own secret.
+
+Local rooms disappear when the server restarts. For multiplayer on Vercel, connect Upstash Redis and set `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
+
+Portraits come from Wikimedia Commons and live in [public/faces](public/faces).
