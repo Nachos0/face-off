@@ -6,7 +6,7 @@ You each get a secret face from a board of 24. Ask yes or no questions out loud,
 
 ## Try it locally
 
-Run `npm ci` and `npm run dev`. Open [localhost:3000](http://localhost:3000) in two tabs, create a room in one and enter its four-character code in the other. Pick different names.
+Run `npm ci` and `npm run dev`. Open [localhost:3000](http://localhost:3000) in two tabs, create a room in one and select **Join a friend** in the other and enter the four-character code. Pick different names.
 
 The crossed-out faces stay in your browser. The [game route](app/api/game/route.ts) checks turns and sends each player only their own secret.
 
